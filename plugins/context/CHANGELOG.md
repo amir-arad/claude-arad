@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/amir-arad/claude-arad/compare/context-v0.1.1...context-v0.2.0) (2026-12-26)
+
+
+### Features
+
+* **context:** add leon, the context cleaner ([#30](https://github.com/amir-arad/claude-arad/issues/30)) ([6b0de5d](https://github.com/amir-arad/claude-arad/commit/6b0de5d4d239af00783ea8343da07be285655216))
+
 ## [0.1.1](https://github.com/amir-arad/claude-arad/compare/context-v0.1.0...context-v0.1.1) (2026-10-05)
 
 
