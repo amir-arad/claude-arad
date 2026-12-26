@@ -1,7 +1,7 @@
 {
   "name": "context",
   "version": "0.1.1",
-  "description": "Context management across sessions: carryout writes a self-contained handoff prompt so a fresh Claude can resume the work.",
+  "description": "Context management across sessions: carryout writes a self-contained handoff prompt so a fresh Claude can resume the work; leon measures what a project loads and cuts what its jobs do not need.",
   "author": {
     "name": "Amir Arad",
     "email": "greenshade@gmail.com"
@@ -10,6 +10,8 @@
     "context",
     "handoff",
     "carryout",
-    "continuation"
+    "continuation",
+    "tokens",
+    "cleanup"
   ]
 }
