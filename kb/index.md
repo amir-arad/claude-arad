@@ -8,6 +8,7 @@ Hub for `claude-arad`. One entry per doc; link text carries a word from the doc'
 
 ## Working on it
 
+- [Leon: design of the context cleaner](leon-design.md) — the `leon` skill of `context`: files, decisions, open questions, how to change it.
 - [Setup: working on the marketplace locally](setup.md) — prerequisites (Node 22), the one repo-level command, installing plugins into Claude Code, adding a plugin.
 - [Deployment: the release pipeline](deployment.md) — `release.yml` step by step, Release Please config, version bumps, required GitHub settings.
 
@@ -24,6 +25,7 @@ Hub for `claude-arad`. One entry per doc; link text carries a word from the doc'
 
 ## Observed environments
 
+- [What Claude Code loads into the context, and what turns it off](claude-code-context-load.md) — measured effect of each setting in the terminal, desktop app and pods, cost of a long chat, compaction hooks, log fields.
 - [Cross-harness plugins: writing skills that work in both Claude Code and Cowork](cross-harness-plugins.md) — distribution, where plugin files live, placeholder substitution, scripts, writable locations, smoke-test recipe.
 - [Cowork sandbox environment facts](cowork-sandbox-environment.md) — probe of the Cowork Linux sandbox: shell, tools, proxy, `~/mnt` folders and their write permissions, plugin location on disk, cowork tools.
 - [Skill placeholders `${CLAUDE_SKILL_DIR}` and `${CLAUDE_PLUGIN_ROOT}` in Cowork](skill-placeholders-unset-in-cowork.md) — smoke v1 (shell variable, empty) vs v2 (substituted to the Windows host path), the system-prompt wording, where the plugin actually was.
