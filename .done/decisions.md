@@ -5,3 +5,4 @@ Append-only. One line per ruling:
 -->
 # Decisions
 - 2026-09-19 — M2.4 — card added for untracked PR #22 — by Amir Arad [owner-call]
+- 2026-09-19 — M2.1 — first real projects: starwards playbook via init --from (A) and this repo (B), both — by Amir Arad
