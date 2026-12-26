@@ -1,4 +1,4 @@
-<!-- version: 4 -->
+<!-- version: 6 -->
 <!-- FORMAT CONTRACT (done plugin)
 Milestones: `## <ID> — <title>` in priority order. ID = letters+digits, e.g. M1.
 Cards: one table row per card under a milestone, columns exactly:
@@ -29,10 +29,8 @@ Exit: one real milestone of a real project is finished using done; conversion co
 
 | Card | Action | Mode | Owner | Blocked on | Status |
 |---|---|---|---|---|---|
-| M2.1 | Pick the first real project (starwards playbook via init --from, or this repo only); consumed by M2.2 | DECIDE |  |  | open |
-| M2.2 | Run init --from on the chosen project; record conversion cost and dropped rows in kb | DO |  | M2.1 | open |
+| M2.2 | Run init --from on the chosen project; record conversion cost and dropped rows in kb | DO |  |  | open |
 | M2.3 | Finish one real milestone of the chosen project using what-now; log each friction point in kb | DO |  | M2.2 | open |
-| M2.4 | Merge or close #22 (tracks this repo with done; .done/ is public) | REVIEW |  |  | pr #22 |
 
 ## M3 — Next scope
 
