@@ -84,7 +84,7 @@
       "name": "other-models",
       "source": "./plugins/other-models",
       "description": "Call another model harness (Gemini via Antigravity agy, OpenAI Codex) headlessly: prompt in, bare answer out.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "keywords": [
         "gemini",
         "codex",
