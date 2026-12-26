@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // One headless call to another model harness: prompt in, bare answer on stdout.
 //
-// Usage: node ask.mjs <agy|codex> [--model M] [--cwd DIR] [--timeout SEC] [--prompt-file F] [prompt...]
+// Usage: node ask.mjs <agy|codex> [--model M] [--cwd DIR] [--timeout SEC] [--prompt-file F] [--shell] [--skip-permissions] [prompt...]
+// agy only: headless mode hard-fails the whole run on any denied tool call, so the prompt gets a no-shell rule unless --shell;
+// --skip-permissions passes --dangerously-skip-permissions.
 // Prompt source, first match: --prompt-file, positional words, stdin.
 // Exit: 0 answer printed · 1 harness error or empty answer · 2 timeout (partial answer printed) · 3 CLI not found · 64 usage
 import { spawn, execFileSync } from 'node:child_process';
@@ -9,7 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const usage = 'usage: node ask.mjs <agy|codex> [--model M] [--cwd DIR] [--timeout SEC] [--prompt-file F] [prompt...]';
+const usage = 'usage: node ask.mjs <agy|codex> [--model M] [--cwd DIR] [--timeout SEC] [--prompt-file F] [--shell] [--skip-permissions] [prompt...]';
 const fail = (code, msg) => { if (msg) process.stderr.write(msg + '\n'); process.exit(code); };
 
 const [harness, ...rest] = process.argv.slice(2);
@@ -17,6 +19,7 @@ if (harness !== 'agy' && harness !== 'codex') fail(64, usage);
 const opt = { timeout: 300 };
 const words = [];
 for (let i = 0; i < rest.length; i++) {
+  if (rest[i] === '--shell' || rest[i] === '--skip-permissions') { opt[rest[i].slice(2)] = true; continue; }
   const m = rest[i].match(/^--(model|cwd|timeout|prompt-file)$/);
   if (!m) { words.push(rest[i]); continue; }
   if (i + 1 >= rest.length) fail(64, usage);
@@ -44,11 +47,18 @@ function which(names) {
   return null;
 }
 
+const NO_SHELL = '\n\nTOOL RULES: use only native web search and URL-read tools. Never run shell commands (no curl, wget, python, powershell, pipes or redirects). If a tool call is denied, do not retry it; continue with other tools and still give your final answer, noting what you could not verify.';
+
 let bin, args, input;
 if (harness === 'agy') {
   bin = process.env.AGY_BIN || which(['agy.exe', 'agy']);
   // stream-json over stdin: no argv length limit (Windows caps a command line at ~32K chars).
-  args = ['--input-format', 'stream-json', '--output-format', 'stream-json', `--print-timeout`, `${opt.timeout}s`, '--print='];
+  // print-timeout fires before our kill timer so agy returns its partial answer instead of being killed.
+  // --new-project + own log file keep parallel runs from sharing project state and log locks.
+  args = ['--input-format', 'stream-json', '--output-format', 'stream-json', '--print-timeout', `${Math.max(10, opt.timeout - 15)}s`,
+    '--new-project', '--log-file', path.join(scratch, 'agy.log'), '--print='];
+  if (opt['skip-permissions']) args.push('--dangerously-skip-permissions');
+  if (!opt.shell) prompt += NO_SHELL;
   input = JSON.stringify({ event: 'user', message: { role: 'user', content: prompt } }) + '\n';
 } else {
   bin = process.env.CODEX_BIN || which(['codex.cmd', 'codex.exe', 'codex']);
