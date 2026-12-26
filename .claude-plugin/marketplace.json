@@ -50,13 +50,15 @@
     {
       "name": "context",
       "source": "./plugins/context",
-      "description": "Context management across sessions: carryout writes a self-contained handoff prompt so a fresh Claude can resume the work.",
+      "description": "Context management across sessions: carryout writes a self-contained handoff prompt so a fresh Claude can resume the work; leon measures what a project loads and cuts what its jobs do not need.",
       "version": "0.1.1",
       "keywords": [
         "context",
         "handoff",
         "carryout",
-        "continuation"
+        "continuation",
+        "tokens",
+        "cleanup"
       ]
     },
     {
