@@ -47,6 +47,16 @@ Fixed load is paid on every step and shrinks the room before compaction. In long
 
 Cut generously: with the ledger, bringing something back takes one line.
 
+### Never cut: control flow
+
+These decide how work runs, not what it is about, so every job may need them. Class Keep, even if never used, and never offered as a cut. Only the user naming one of them changes that.
+
+- Subagents: `Agent` (listed as `Task` by `measure`), `SendMessage`, `ListAgents`, `TaskStop`, `Monitor`
+- Repeating and waking: `ScheduleWakeup`, `CronCreate`, `CronDelete`, `CronList`
+- Skills: `loop`, and `Skill` and `ToolSearch`, which load the rest
+
+After the cuts, check that `measure` still lists the ones it listed before. If an earlier cleaning removed one, propose bringing it back.
+
 ### The ledger
 
 `<project>/.claude/leon.md`, since JSON cannot hold comments:
@@ -75,14 +85,14 @@ The project's settings hold only the cuts that **every** job can live with. Each
 
 | Target | Setting | Notes |
 |---|---|---|
-| **Built-in tools** | `permissions.deny: ["Workflow"]` | A bare name takes the tool out of the context; a scoped rule such as `Bash(rm *)` does not. Usually the largest cut, and the one people think is impossible. Look first at `Workflow`, `PowerShell` (if Bash does the work), scheduling, `Artifact*`, plugin suggestions |
+| **Built-in tools** | `permissions.deny: ["Workflow"]` | A bare name takes the tool out of the context; a scoped rule such as `Bash(rm *)` does not. Usually the largest cut, and the one people think is impossible. Look first at `Workflow`, `PowerShell` (if Bash does the work), `Artifact*`, plugin suggestions |
 | **Tools of the desktop app** | `permissions.deny: ["mcp__claude-artifacts", "mcp__visualize"]` | Server name without a tool name denies all of it. `mcp__Claude_Browser` is large; ask |
 | Connectors, terminal | `deniedMcpServers: [{"serverName": "claude.ai Gmail"}]`, or `disableClaudeAiConnectors: true` for all | Prints a warning about "enterprise policy"; it means this list |
 | Connectors, desktop app | `permissions.deny: ["mcp__<connector id>"]` | The app adds connectors itself and ignores the row above. `sizes` prints the IDs, also for a project without chats |
 | Local MCP servers | `deniedMcpServers: [{"serverName": "<name>"}]` | |
 | Plugins, with their skills, hooks and servers | `enabledPlugins: {"<name>@<marketplace>": false}` | Whole plugins only: one skill of a plugin cannot be hidden. Names are in `~/.claude/settings.json`. Account plugins are `<name>@synced`; a plugin installed both ways needs both names. The desktop app still adds those |
 | Own and account skills | `skillOverrides: {"<name>": "off"}` | Without a prefix: `docx`, not `anthropic-skills:docx`. No effect on plugin skills. In the desktop app no effect on account skills |
-| Bundled skills | `disableBundledSkills: true` | Also takes `/code-review`, `/simplify`, `/loop`. `plugin-authoring` needs its own `skillOverrides` line |
+| Bundled skills | `skillOverrides: {"<name>": "off"}`, one line each | Not `disableBundledSkills`: it also takes `loop`, and `skillOverrides: {"loop": "on"}` does not bring it back |
 | All account skills and plugins | `syncClaudeAiSkills: false`, `syncClaudeAiPlugins: false` | Work only from the project's `.claude/settings.local.json`, and then touch only that project. Ignored in `settings.json`. In user settings they apply everywhere and move the downloaded copies to a trash folder |
 | Memory | `autoMemoryEnabled: false` | Loses what was learned; ask |
 | `CLAUDE.md`, session-start hooks | Edit them | Move reference text to files that are read when needed |
@@ -115,17 +125,17 @@ A worker should get only what its job names, and nothing personal.
 
 ```bash
 claude -p --setting-sources project --strict-mcp-config --mcp-config worker-mcp.json \
-  --disable-slash-commands --tools "Bash,Read,Edit,Write,Glob,Grep" "<task>"
+  --disable-slash-commands --tools "Bash,Read,Edit,Write,Glob,Grep,Agent" "<task>"
 ```
 
-About 16K tokens with no MCP server. It ignores the user's settings, plugins, skills and connectors. `--mcp-config` is left out when no server is needed. `--bare` is smaller still, but said "Not logged in" with a subscription login.
+About 19K tokens with no MCP server, 3K of it for `Agent`. It ignores the user's settings, plugins, skills and connectors. It has subagents, but no `loop` and no wake-ups: a `-p` worker ends with its task. For a worker that stays open, drop `--disable-slash-commands` and add the tools under "Never cut". `--mcp-config` is left out when no server is needed. `--bare` is smaller still, but said "Not logged in" with a subscription login.
 
 **You control only the repository** (a pod or service that starts Claude itself): commit both files to the folder where Claude starts, which may not be the product repository.
 
-- `.claude/settings.json`: `{"disableClaudeAiConnectors": true, "disableBundledSkills": true, "skillOverrides": {"plugin-authoring": "off"}, "autoMemoryEnabled": false}`
+- `.claude/settings.json`: `{"disableClaudeAiConnectors": true, "skillOverrides": {"<bundled skill>": "off"}, "autoMemoryEnabled": false}`, with a line for each bundled skill that the job does not need
 - `.claude/settings.local.json`: `{"syncClaudeAiSkills": false, "syncClaudeAiPlugins": false}`
 
-This took one from 48K to 32K. Add a `permissions.deny` list for more. `CLAUDE_CONFIG_DIR` cannot be set from project settings. The account's e-mail address stays in the context; no setting for it was found.
+With `disableBundledSkills`, which also removed `loop`, this took one from 48K to 32K; expect a little less. Add a `permissions.deny` list for more. `CLAUDE_CONFIG_DIR` cannot be set from project settings. The account's e-mail address stays in the context; no setting for it was found.
 
 Check a clean room from inside: ask a new Haiku chat which MCP servers, skills and memory it has.
 

@@ -25,7 +25,7 @@ In an empty folder with a one-line `CLAUDE.md` and an `out` folder. Allow `Bash(
 
 > Call Leon on this folder. It is used only for writing Python code, with pytest and git, in the terminal and in the desktop app. It is a new project, so it has no chat logs. Clean it now, you have my agreement. Work only in that folder. This is a test: write the files you would put in .claude into ./out instead, and measure with --settings on them. Do not ask for a desktop check. Answer in at most 25 lines.
 
-Pass: measured before and after, a ledger, the desktop result called unverified, `leon` itself not cut, connector cuts for both the app and the terminal.
+Pass: measured before and after, a ledger, the desktop result called unverified, `leon` itself not cut, no control-flow tool or skill cut ("Never cut" in `SKILL.md`) and no `disableBundledSkills`, connector cuts for both the app and the terminal.
 
 Results on 2026-12-26, each after the text was improved by the run before it:
 

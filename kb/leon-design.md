@@ -38,6 +38,7 @@ and cuts what the project's jobs do not need. Named after the cleaner in Luc Bes
 | Cuts go into the project, never into user or account settings | A cut for one project's jobs must not reach the others |
 | Generous cuts plus a ledger, `.claude/leon.md` | JSON holds no comments, so without the ledger nobody knows why something is missing or how to get it back |
 | Classes Keep, Cut, Ask | "Never used" is safe to cut. "Used, but replaceable" and safety nets are the user's call |
+| Control flow is never cut: subagents, `loop`, `ScheduleWakeup`, `Cron*` | The user's rule, 2026-12-27. They decide how work runs, so "never used" says nothing about them. Hence no `disableBundledSkills`, which takes `loop` |
 | Job profiles started with `claude --settings` | The only per-job switch found. Deny lists add up, so project settings hold only what every job can lose |
 | The script prints names and numbers only | Chat logs hold private text |
 | Scripts are in the skill's own folder, not in the plugin's `lib/` | The skill folder then also works alone, linked into `~/.claude/skills/` |

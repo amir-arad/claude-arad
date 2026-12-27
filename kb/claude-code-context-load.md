@@ -39,7 +39,8 @@ connect at different speeds. Compare only runs of one round.
 | `enabledPlugins: {"x": false}` | Removes the plugin. Account plugins are `x@synced`. A plugin installed both ways needs both names. In the app, account plugins still load | Tested |
 | `skillOverrides: {"x": "off"}` | Hides own and account skills, by the name without a prefix. No effect on plugin skills. In the app, no effect on account skills | Tested |
 | `permissions.deny: ["Skill(plugin:skill)"]` | Does not hide the skill | Tested with a plugin passed by `--plugin-dir` |
-| `disableBundledSkills` | Hides bundled skills, except `plugin-authoring`, `design` and `doctor`. The first needs `skillOverrides` | Tested |
+| `disableBundledSkills` | Hides bundled skills, except `plugin-authoring`, `design` and `doctor`. The first needs `skillOverrides`. Takes `loop` and `schedule` too, and `skillOverrides: {"loop": "on"}` does not bring them back | Tested |
+| `skillOverrides` on bundled skills | Hides them one by one, `loop` and `schedule` stay | Tested in the terminal |
 | `syncClaudeAiSkills`, `syncClaudeAiPlugins` | Work from a project's `settings.local.json`, ignored in `settings.json` | Ignored: docs. Working: tested in a pod |
 | `autoMemoryEnabled: false` | Turns auto memory off | Tested in a pod |
 | `autoCompactWindow`, `autoCompactEnabled` | Project values win over user values. A chat with a 100K window compacted at its next message. The app showed the 200K window and a 33K buffer | Tested |
