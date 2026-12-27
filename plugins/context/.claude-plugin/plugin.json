@@ -1,6 +1,6 @@
 {
   "name": "context",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Context management across sessions: carryout writes a self-contained handoff prompt so a fresh Claude can resume the work; leon measures what a project loads and cuts what its jobs do not need.",
   "author": {
     "name": "Amir Arad",
