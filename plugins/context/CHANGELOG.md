@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/amir-arad/claude-arad/compare/context-v0.2.0...context-v0.2.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **context:** leon never cuts control-flow tools and skills ([#33](https://github.com/amir-arad/claude-arad/issues/33)) ([6f2ea93](https://github.com/amir-arad/claude-arad/commit/6f2ea939ec6b2a839d307aaee15a5bc4a69b755f))
+
 ## [0.2.0](https://github.com/amir-arad/claude-arad/compare/context-v0.1.1...context-v0.2.0) (2026-12-26)
 
 
